@@ -1,0 +1,50 @@
+version: v0.4
+project:
+  name: Hall Ratio Conjecture
+  description: >
+    The Hall ratio of a finite graph is a lower bound for its fractional chromatic
+    number. Complete joins of suitably spaced lexicographic powers of a pentagon
+    give graphs for which the fractional chromatic number exceeds any prescribed
+    multiple of the Hall ratio.
+  authors: ["Eonwoo Yoo (yooeonwoo)"]
+  responsible_maintainers: ["Eonwoo Yoo (yooeonwoo)"]
+  license: Apache-2.0
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15"]
+sources:
+  - title: Some results on chromatic number as a function of triangle count
+    authors: ["David G. Harris"]
+    location: SIAM Journal on Discrete Mathematics, 2019
+    relationship: background
+  - title: 1-subdivisions, the fractional chromatic number and the Hall ratio
+    authors: ["Zdeněk Dvořák", "Patrice Ossona de Mendez", "Hehui Wu"]
+    location: Combinatorica, 2020
+    id: "arXiv:1812.07327"
+    relationship: background
+  - title: Counterexamples to a conjecture of Harris on Hall ratio
+    authors: ["A. Blumenthal", "B. Lidický", "R. R. Martin", "S. Norin", "F. Pfender", "J. Volec"]
+    location: SIAM Journal on Discrete Mathematics, 2022
+    id: "arXiv:1811.11116"
+    relationship: background
+  - title: Formal Conjectures
+    authors: ["The Formal Conjectures Authors"]
+    id: "f606af160664c5a10952e9a957b100a1cd45bbeb"
+    location: FormalConjectures/Paper/HallRatioConjecture.lean and FormalConjecturesForMathlib/Combinatorics/SimpleGraph/FractionalChromaticNumber.lean
+    relationship: formalizes
+    license: Apache-2.0
+status:
+  scope: All three finite-graph statements at the pinned upstream revision.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Lean 4 and Mathlib v4.35.0-rc2
+review:
+  status: self-assessed
+  reviewers: []
+fidelity:
+  divergences: The definitions and theorem signatures match the pinned source. The counterexample uses a deterministic construction from lexicographic powers of a pentagon.
